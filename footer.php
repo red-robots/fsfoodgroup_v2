@@ -42,6 +42,22 @@
 					<?php if ($email) { ?>
 					<div class="ft-contact email"><a href="mailto:<?php echo antispambot($email,1); ?>"><?php echo antispambot($email); ?></a></div>	
 					<?php } ?>
+					
+					 <!-- Hardcoded Facebook link -->
+					   <!-- Social icons wrapper -->
+  <div class="ft-social-icons">
+    <a href="https://www.facebook.com/fsfoodgroupllc/" target="_blank" rel="noopener noreferrer">
+      <i class="fa fa-facebook" aria-hidden="true" style='margin-right: 10px;'></i>
+    </a>
+    <a href="https://www.linkedin.com/company/fs-food-group/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+      <i class="fa fa-linkedin" aria-hidden="true" style='font-size: 15px;'></i>
+    </a>
+  </div>
+					
+					 <a href="/contact-us/" target="_blank" rel="noopener noreferrer">
+      Contact us
+    </a>
+					
 				</div>
 			</div>
 		</div><!-- wrapper -->

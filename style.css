@@ -20,6 +20,10 @@ Normalizing styles have been helped along thanks to the fine work of
 Nicolas Gallagher and Jonathan Neal http://necolas.github.com/normalize.css/
 */
 html { font-family: sans-serif; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+.ft-social-icons a {
+  margin-right: 10px;
+  display: inline-block;
+}
 
 body { margin: 0; }
 
@@ -1913,6 +1917,7 @@ body.subpage .site-header { background: #33525f; float: left; height: 65px; }
 .logo-subpage { position: absolute; top: -3px; left: 10px; width: 78px; z-index: 100; }
 
 @media (min-width: 820px) { .logo-subpage { width: 100px; } }
+
 
 .logo-subpage a, .logo-subpage img { display: block; width: 100%; height: auto; float: left; }
 

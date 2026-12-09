@@ -35,7 +35,7 @@
 
 			<nav id="site-navigation" class="main-navigation" role="navigation">
 				<div class="nav-wrap cf">
-					<a href="#" class="closemenubtn menu-mobile"></a>
+					<a href="#" class="closemenubtn menu-mobile" role="button" aria-label="Close menu"></a>
 				<?php wp_nav_menu( array( 'theme_location' => 'primary', 'menu_id' => 'primary-menu','container_class'=>'main-menu-wrap' ) ); ?>
 				</div>
 			</nav><!-- #site-navigation -->

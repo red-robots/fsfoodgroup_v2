@@ -24,7 +24,7 @@ get_header(); ?>
 						<?php } ?>
 						<?php if ($buttonName && $buttonLink) { ?>
 							<div class="buttondiv cf"><a href="<?php echo $buttonLink ?>" class="btn-default"><?php echo $buttonName ?></a></div>
-							<div class="scrolldown"><a href="<?php echo $buttonLink ?>" class="arrowdown"></a></div>
+							<div class="scrolldown"><a href="<?php echo $buttonLink ?>" class="arrowdown" aria-label="Scroll down"></a></div>
 						<?php } ?>
 					</div>
 				</div>

@@ -23,12 +23,12 @@
 							$openLink  = '';
 							$closeLink = '';
 							if($fsLink) {
-								$openLink  = '<a href="'.$fsLink.'" target="_blank">';
+								$openLink  = '<a href="'.esc_url( $fsLink ).'" target="_blank" rel="noopener">';
 								$closeLink = '</a>';
 							}
 							?>
 							<?php if ($fsLogo) { ?>
-								<span class="fsgrplogo"><?php echo $openLink; ?><img src="<?php echo $fsLogo['url'] ?>" alt="<?php echo $fsLogo['title'] ?>"><?php echo $closeLink; ?></span>
+								<span class="fsgrplogo"><?php echo $openLink; ?><img src="<?php echo $fsLogo['url'] ?>" alt="<?php echo esc_attr( $fsLogo['title'] ) ?>"><?php if ( $fsLink ) { ?><span class="sr new-tab-note"> (opens in a new tab)</span><?php } ?><?php echo $closeLink; ?></span>
 							<?php } ?>
 							
 						<?php } ?>
@@ -46,16 +46,16 @@
 					 <!-- Hardcoded Facebook link -->
 					   <!-- Social icons wrapper -->
   <div class="ft-social-icons">
-    <a href="https://www.facebook.com/fsfoodgroupllc/" target="_blank" rel="noopener noreferrer">
+    <a href="https://www.facebook.com/fsfoodgroupllc/" target="_blank" rel="noopener noreferrer" aria-label="FS Food Group on Facebook (opens in a new tab)">
       <i class="fa fa-facebook" aria-hidden="true" style='margin-right: 10px;'></i>
     </a>
-    <a href="https://www.linkedin.com/company/fs-food-group/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+    <a href="https://www.linkedin.com/company/fs-food-group/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="FS Food Group on LinkedIn (opens in a new tab)">
       <i class="fa fa-linkedin" aria-hidden="true" style='font-size: 15px;'></i>
     </a>
   </div>
 					
 					 <a href="/contact-us/" target="_blank" rel="noopener noreferrer">
-      Contact us
+      Contact us<span class="sr new-tab-note"> (opens in a new tab)</span>
     </a>
 					
 				</div>

@@ -35,6 +35,19 @@ function bellaworks_scripts() {
 			true 
 		);
 
+	// Accessibility fixes (header menus, mobile menu, new-tab notices). No build step.
+	wp_enqueue_style( 'bellaworks-a11y',
+		get_template_directory_uri() . '/assets/css/a11y.css',
+		array( 'bellaworks-style' ),
+		'1.0'
+	);
+	wp_enqueue_script(
+		'bellaworks-a11y',
+		get_template_directory_uri() . '/assets/js/a11y.js',
+		array( 'jquery', 'bellaworks-custom' ), '1.0',
+		true
+	);
+
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

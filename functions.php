@@ -64,3 +64,28 @@ require get_template_directory() . '/inc/block-all-registration-and-comments.php
  * Load Jetpack compatibility file.
  */
 require get_template_directory() . '/inc/jetpack.php';
+
+function add_json_address_markup_schema()
+{
+	echo '<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "LocalBusiness",
+	  "name": "FS Food Group",
+	  "image": "https://fsfoodgroup.com/wp-content/uploads/2019/12/cropped-logo.png",
+	  "email": "contact@fsfoodgroup.com",
+	  "url": "https://fsfoodgroup.com/",
+	  "telephone": "704-714-9880",
+	  "address":{
+		"@type": "PostalAddress",
+		"streetAddress": "601 S Kings Dr Hh",
+		"addressLocality": "",
+		"addressRegion": "Charlotte, NC",
+		"postalCode": "28204",
+		"addressCountry": "US"
+	  }
+	}
+	</script>';
+}
+
+add_action('wp_head','add_json_address_markup_schema');

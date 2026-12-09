@@ -103,7 +103,18 @@ get_header(); ?>
 				<div class="links">
 					<div class="addy">
 						<h2><?php the_title(); ?></h2>
-						<?php echo $map['street_number'].' '.$map['street_name'].'</br>'.$map['city'].', '.$map['state_short'].' '.$map['post_code']; ?>
+						<?php if ( isset($map['lat'], $map['lng']) ): 
+    $lat = esc_attr($map['lat']);
+    $lng = esc_attr($map['lng']);
+    $maps_url = "https://www.google.com/maps/search/?api=1&query={$lat},{$lng}";
+    $address_text = $map['street_number'].' '.$map['street_name'].'<br>'.
+                    $map['city'].', '.$map['state_short'].' '.$map['post_code'];
+?>
+  <a href="<?php echo esc_url($maps_url); ?>" target="_blank" rel="noopener noreferrer" style='color: #fff; text-decoration: none;'>
+    <?php echo $address_text; ?>
+  </a>
+<?php endif; ?>
+
 							
 					</div>
 					

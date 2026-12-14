@@ -11,6 +11,8 @@
  * 2. Links that open a new tab get "(opens in a new tab)" for screen readers
  *    (templates add it server-side where they can; this covers page templates,
  *    editor content and anything added by plugins) and rel="noopener".
+ * 3. Links inside FlexSlider's aria-hidden clone slides are removed from
+ *    the tab order.
  */
 (function ($) {
 	'use strict';
@@ -191,8 +193,39 @@
 		});
 	}
 
+	/* ------------------------------------------------------------------
+	 * FlexSlider (private dining) copies the first and last slides as
+	 * li.clone[aria-hidden="true"] for its infinite loop. Their links are
+	 * still in the tab order, so keyboard users land on hidden copies.
+	 * Take everything focusable inside the clones out of the tab order.
+	 * The slider is set up in custom.js (which runs first); it can rebuild
+	 * clones, so watch the slide lists too.
+	 * ------------------------------------------------------------------ */
+	var FOCUSABLE = 'a[href], area[href], button, input, select, textarea, iframe, [tabindex]';
+
+	function unfocusSliderClones() {
+		$('.flexslider .slides > li.clone').find(FOCUSABLE).filter(function () {
+			return this.getAttribute('tabindex') !== '-1';
+		}).attr('tabindex', '-1');
+	}
+
+	function watchSliderClones() {
+		unfocusSliderClones();
+		if (!window.MutationObserver) { return; }
+		var pending = false;
+		var obs = new MutationObserver(function () {
+			if (pending) { return; }
+			pending = true;
+			setTimeout(function () { pending = false; unfocusSliderClones(); }, 50);
+		});
+		$('.flexslider .slides').each(function () {
+			obs.observe(this, { childList: true });
+		});
+	}
+
 	$(function () {
 		nameIconLinks();
+		watchSliderClones();
 		markNewTabLinks(document);
 		initSubmenus();
 		initMobileMenu();

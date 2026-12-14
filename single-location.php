@@ -37,7 +37,7 @@ get_header(); ?>
 			?>
 			<article class="article locations">
 				<div class="location-logo">
-					<img src="<?php echo $logo['url']; ?>">
+					<img src="<?php echo $logo['url']; ?>" alt="<?php echo esc_attr( isset( $logo['alt'] ) ? $logo['alt'] : '' ); ?>">
 				</div>
 				<div class="wrapper">
 					<h1 class="entry-title text-center"><?php the_title(); ?></h1>
@@ -82,7 +82,7 @@ get_header(); ?>
 							?>
 							<div class="space">
 								<div class="image">
-									<img src="<?php echo $image['url']; ?>">
+									<img src="<?php echo $image['url']; ?>" alt="<?php echo esc_attr( isset( $image['alt'] ) ? $image['alt'] : '' ); ?>">
 								</div>
 								<div class="details">
 									<div class="capacity">

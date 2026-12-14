@@ -27,6 +27,12 @@ get_header(); ?>
 					<?php if( $video_type=='embed' ) { ?>
 						<?php if ($video_embed) { ?>
 						<div class="featured-video">
+							<?php
+							// Name the embedded player for screen readers.
+							if ( false === stripos( $video_embed, ' title=' ) ) {
+								$video_embed = preg_replace( '/<iframe\b/i', '<iframe title="' . esc_attr( get_the_title() . ' video' ) . '"', $video_embed, 1 );
+							}
+							?>
 							<div class="embedvideo cf"><?php echo $video_embed; ?></div>
 						</div>
 						<?php } ?>
@@ -97,13 +103,13 @@ get_header(); ?>
 						?>
 						<div class="infobox">
 							<div class="photo <?php echo $hasphoto ?>">
-								<div class="img"<?php echo $photoBg ?>><img src="<?php echo $placeholder  ?>" alt="" aria-hidden="" /></div>
+								<div class="img"<?php echo $photoBg ?>><img src="<?php echo $placeholder  ?>" alt="" aria-hidden="true" /></div>
 							</div>
 							<div class="text">
 								<h2 class="name"><?php echo get_the_title(); ?></h2>
 								<div class="bio"><?php echo $summary ?></div>
 								<div class="more">
-									<a href="<?php echo get_permalink(); ?>">Read More</a>
+									<a href="<?php echo get_permalink(); ?>">Read More<span class="sr"> about <?php echo esc_html( get_the_title() ); ?></span></a>
 								</div>
 							</div>
 						</div>

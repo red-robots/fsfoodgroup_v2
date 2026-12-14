@@ -85,13 +85,13 @@ $btn_link = get_field('button_link');
 						 							<div class="info">
 						 								<!-- <h2><?php echo $term[0]->name; ?></h2> -->
 						 								<div class="r-logo">
-						 									<img src="<?php echo $logo['url']; ?>" alt="<?php echo $logo['alt']; ?>">
+						 									<img src="<?php echo $logo['url']; ?>" alt="<?php echo esc_attr( $logo['alt'] ); ?>">
 						 								</div>
-						 								<h3><?php the_title(); ?></h3>
+						 								<h3 aria-level="2"><?php the_title(); ?></h3>
 						 								<div class="learn"><span>About Location <i class="fa-duotone fa-solid fa-angles-right"></i></span></div>
 						 							</div>
 						 							<div class="overlay"></div>
-						 							<img src="<?php echo $banner['url']; ?>">
+						 							<img src="<?php echo $banner['url']; ?>" alt="">
 							 					</a>
 						 					</li>
 						 				<?php endwhile; ?>

@@ -16,8 +16,16 @@ get_header(); ?>
 			<section class="section row1 fadeIn wow">
 				<div class="textwrap">
 					<div class="wrapper text-center">
-						<?php if ($title1) { ?>
-							<h2 class="title"><?php echo $title1 ?></h2>
+						<?php if ($title1) {
+							// Editors have put an <h1> inside this field. Browsers then close the
+							// <h2> before it, leaving an empty heading; keep it (for identical
+							// spacing) but hide it from screen readers.
+							$title_has_heading = (bool) preg_match( '/<h[1-6][\s>]/i', $title1 );
+							?>
+							<?php if ( ! preg_match( '/<h1[\s>]/i', $title1 ) ) { // No h1 in the field: add a hidden one. ?>
+								<h1 class="sr"><?php bloginfo( 'name' ); ?></h1>
+							<?php } ?>
+							<h2 class="title"<?php echo $title_has_heading ? ' aria-hidden="true"' : ''; ?>><?php echo $title1 ?></h2>
 						<?php } ?>
 						<?php if ($text1) { ?>
 							<div class="text"><?php echo $text1 ?></div>
@@ -67,10 +75,10 @@ get_header(); ?>
 							<?php echo $openLink; ?>
 							<span class="wrap">
 							<?php if ($fsLogo) { ?>
-								<img class="fslogo" src="<?php echo $fsLogo['url'] ?>" alt="<?php echo $fsLogo['title'] ?>">
+								<img class="fslogo" src="<?php echo $fsLogo['url'] ?>" alt="<?php echo esc_attr( $fsLogo['title'] ) ?>">
 							<?php } ?>
 							<?php if ($featImg) { ?>
-								<img class="featimg" src="<?php echo $featImg['url'] ?>" alt="<?php echo $featImg['title'] ?>">
+								<img class="featimg" src="<?php echo $featImg['url'] ?>" alt="<?php echo esc_attr( $featImg['title'] ) ?>">
 							<?php } else { ?>
 								<img class="featimg nophoto" src="<?php echo $placeholder ?>" alt="" aria-hidden="true" />
 							<?php } ?>

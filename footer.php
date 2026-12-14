@@ -11,7 +11,7 @@
 			<div class="flexcols">
 				<div class="col col1 ft-main-logo">
 					<?php if ($main_logo) { ?>
-						<img src="<?php echo $main_logo['url'] ?>" alt="<?php echo $main_logo['title'] ?>">
+						<img src="<?php echo $main_logo['url'] ?>" alt="<?php echo esc_attr( $main_logo['title'] ) ?>">
 					<?php } ?>
 				</div>
 				<div class="col col2 fsgrouplogos">

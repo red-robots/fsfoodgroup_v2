@@ -125,7 +125,7 @@ function howmany( $num ) {
 								// echo '</pre>';
 							?>
 							<div class="galwrap <?php echo $tClass; ?>">
-								<img src="<?php echo $gI['sizes']['medium']; ?>">
+								<img src="<?php echo $gI['sizes']['medium']; ?>" alt="<?php echo esc_attr( $gI['alt'] ); ?>">
 							</div>
 							
 						<?php } ?>
@@ -162,7 +162,7 @@ function howmany( $num ) {
 								// echo '</pre>';
 							?>
 							<div class="galwrap <?php echo $tClass; ?>">
-								<img src="<?php echo $gI['sizes']['medium']; ?>">
+								<img src="<?php echo $gI['sizes']['medium']; ?>" alt="<?php echo esc_attr( $gI['alt'] ); ?>">
 							</div>
 							
 						<?php } ?>

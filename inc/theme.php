@@ -335,3 +335,27 @@ function bellaworks_menu_new_tab_rel( $atts ) {
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'bellaworks_menu_new_tab_rel' );
+
+/*-------------------------------------
+  Accessibility: empty headings.
+  Editors have used empty headings (<h2>&nbsp;</h2>, <h2><strong><br></strong></h2>)
+  as spacers. Screen readers announce them as blank headings. Keep them for
+  the spacing, but hide them from assistive tech so nothing looks different.
+---------------------------------------*/
+function bellaworks_hide_empty_headings( $content ) {
+	if ( false === stripos( $content, '<h' ) ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'#<h([1-6])(\s[^>]*)?>((?:\s|&nbsp;|&\#160;|\xC2\xA0|<br\s*/?>|</?(?:strong|b|em|i|span)(?:\s[^>]*)?>)*)</h\1>#i',
+		function ( $m ) {
+			$attrs = isset( $m[2] ) ? $m[2] : '';
+			if ( false !== stripos( $attrs, 'aria-hidden' ) ) {
+				return $m[0];
+			}
+			return '<h' . $m[1] . $attrs . ' aria-hidden="true">' . $m[3] . '</h' . $m[1] . '>';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'bellaworks_hide_empty_headings', 20 );

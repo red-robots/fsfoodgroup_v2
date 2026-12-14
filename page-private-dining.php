@@ -39,7 +39,12 @@ get_header(); ?>
 			 			<div class="d-links">
 			 				<a href="<?php echo $dl['link']['url']; ?>">
 			 					<div class="img">
-			 						<img src="<?php echo $dl['logo']['url']; ?>" alt="<?php echo $dl['logo']['alt']; ?>">
+			 						<?php
+			 						$dl_alt = $dl['logo']['alt'];
+			 						if ( ! $dl_alt && ! empty( $dl['link']['title'] ) ) { $dl_alt = $dl['link']['title']; }
+			 						if ( ! $dl_alt ) { $dl_alt = $dl['logo']['title']; }
+			 						?>
+			 						<img src="<?php echo $dl['logo']['url']; ?>" alt="<?php echo esc_attr( $dl_alt ); ?>">
 			 					</div>
 			 				</a>
 			 			</div>
